@@ -416,7 +416,6 @@ export type ListTestsOutput = {
 
 export type DescribeTestInput = {
   problemId?: string;
-  testsetId?: string;
   testId?: string;
   version?: number;
 }
@@ -427,7 +426,6 @@ export type DescribeTestOutput = {
 
 export type CreateTestInput = {
   problemId?: string;
-  testsetId?: string;
   test?: Test;
 }
 
@@ -437,7 +435,6 @@ export type CreateTestOutput = {
 
 export type UpdateTestInput = {
   problemId?: string;
-  testsetId?: string;
   testId?: string;
   test?: Test_Patch;
 }
@@ -446,7 +443,6 @@ export type UpdateTestOutput = Record<string, unknown>;
 
 export type DeleteTestInput = {
   problemId?: string;
-  testsetId?: string;
   testId?: string;
 }
 
