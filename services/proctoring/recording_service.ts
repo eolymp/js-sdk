@@ -83,3 +83,8 @@ export type RecordingChangedEvent = {
   after?: Recording;
 }
 
+export type ClipUploadedEvent = {
+  recordingId?: string;
+  clipId?: string;
+}
+
