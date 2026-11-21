@@ -2,6 +2,7 @@
 // See https://github.com/eolymp/contracts/tree/main/cmd/protoc-gen-js-esdk for more details.
 
 import { Invoice } from "../commerce/invoice"
+import { Addon } from "./addon"
 import { Billing_Information, Billing_Subscription } from "./billing"
 import { Plan } from "./plan"
 
@@ -112,6 +113,30 @@ export class BillingService {
     const path = "/billing/plans";
 
     return this.cli.call("POST", this.url+path, input, opts);
+  }
+
+  ListAvailableAddons(input: ListAvailableAddonsInput, opts?: any): Promise<ListAvailableAddonsOutput> {
+    const path = "/billing/addons";
+
+    return this.cli.call("POST", this.url+path, input, opts);
+  }
+
+  AddAddon(input: AddAddonInput, opts?: any): Promise<AddAddonOutput> {
+    const path = "/billing/addons/"+encodeURIComponent(input.addonId||'');
+
+    // Cleanup URL parameters to avoid any ambiguity
+    delete(input.addonId);
+
+    return this.cli.call("PUT", this.url+path, input, opts);
+  }
+
+  RemoveAddon(input: RemoveAddonInput, opts?: any): Promise<RemoveAddonOutput> {
+    const path = "/billing/addons/"+encodeURIComponent(input.addonId||'');
+
+    // Cleanup URL parameters to avoid any ambiguity
+    delete(input.addonId);
+
+    return this.cli.call("DELETE", this.url+path, input, opts);
   }
 }
 
@@ -234,4 +259,28 @@ export type ListAvailablePlansOutput = {
   total?: number;
   items?: Plan[];
 }
+
+export type ListAvailableAddonsInput = {
+  offset?: number;
+  size?: number;
+  locale?: string;
+  extra?: string[];
+}
+
+export type ListAvailableAddonsOutput = {
+  total?: number;
+  items?: Addon[];
+}
+
+export type AddAddonInput = {
+  addonId?: string;
+}
+
+export type AddAddonOutput = Record<string, unknown>;
+
+export type RemoveAddonInput = {
+  addonId?: string;
+}
+
+export type RemoveAddonOutput = Record<string, unknown>;
 
