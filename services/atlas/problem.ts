@@ -44,6 +44,7 @@ export type Problem_Patch = {
   unsetTopics?: boolean;
   type?: string;
   difficultyRating?: number;
+  difficultyRatingEstimated?: boolean;
 }
 
 export type Problem_Constraints = {
