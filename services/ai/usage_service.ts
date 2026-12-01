@@ -41,6 +41,7 @@ export type AggregateUsageInput_Filter = {
   agent?: ExpressionEnum[];
   userId?: ExpressionID[];
   ruleId?: ExpressionID[];
+  feature?: ExpressionEnum[];
 }
 
 export type AggregateUsageOutput = {
