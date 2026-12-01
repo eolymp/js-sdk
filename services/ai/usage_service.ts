@@ -21,6 +21,12 @@ export class UsageService {
 
     return this.cli.call("GET", this.url+path, input, opts);
   }
+
+  DescribeTokenUsage(input: DescribeTokenUsageInput, opts?: any): Promise<DescribeTokenUsageOutput> {
+    const path = "/usage/tokens";
+
+    return this.cli.call("GET", this.url+path, input, opts);
+  }
 }
 
 export type AggregateUsageInput = {
@@ -44,5 +50,15 @@ export type AggregateUsageOutput = {
 export type AggregateUsageOutput_Bucket = {
   dimensions?: string[];
   value?: string;
+}
+
+export type DescribeTokenUsageInput = {
+  periodStart?: string;
+  periodEnd?: string;
+}
+
+export type DescribeTokenUsageOutput = {
+  billedTokens?: string;
+  completions?: number;
 }
 
