@@ -35,6 +35,7 @@ export type CompleteInput = {
   effort?: string;
   outputSchema?: string;
   compaction?: CompleteInput_Compaction;
+  labels?: Record<string, string>;
 }
 
 export type CompleteInput_Tool = {
