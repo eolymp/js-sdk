@@ -166,6 +166,7 @@ export type ListProblemsInput_Filter = {
   status?: ExpressionEnum[];
   score?: ExpressionFloat[];
   isBookmarked?: ExpressionBool[];
+  difficultyRating?: ExpressionInt[];
 }
 
 export type ListProblemsOutput = {

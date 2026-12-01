@@ -28,6 +28,8 @@ export type Problem = {
   submissionsAccepted?: number;
   rating?: Problem_Rating;
   difficulty?: number;
+  difficultyRating?: number;
+  difficultyRatingEstimated?: boolean;
   examples?: Problem_Example[];
 }
 
@@ -41,6 +43,7 @@ export type Problem_Patch = {
   difficulty?: number;
   unsetTopics?: boolean;
   type?: string;
+  difficultyRating?: number;
 }
 
 export type Problem_Constraints = {
