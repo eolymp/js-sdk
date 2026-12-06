@@ -183,6 +183,7 @@ export type ListProblemsOutput = {
 }
 
 export type AggregateProblemsInput = {
+  metric?: string;
   groupBy?: string[];
   filters?: ListProblemsInput_Filter;
 }
@@ -193,7 +194,7 @@ export type AggregateProblemsOutput = {
 
 export type AggregateProblemsOutput_Bucket = {
   dimensions?: string[];
-  problemCount?: number;
+  count?: number;
 }
 
 export type UpdateVisibilityInput = {
