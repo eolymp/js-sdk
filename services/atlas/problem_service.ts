@@ -59,6 +59,12 @@ export class ProblemService {
     return this.cli.call("GET", this.url+path, input, opts);
   }
 
+  AggregateProblems(input: AggregateProblemsInput, opts?: any): Promise<AggregateProblemsOutput> {
+    const path = "/problems:aggregate";
+
+    return this.cli.call("GET", this.url+path, input, opts);
+  }
+
   SyncProblem(input: SyncProblemInput, opts?: any): Promise<SyncProblemOutput> {
     const path = "/problems/"+encodeURIComponent(input.problemId||'')+"/sync";
 
@@ -174,6 +180,20 @@ export type ListProblemsOutput = {
   total?: number;
   items?: Problem[];
   nextPageCursor?: string;
+}
+
+export type AggregateProblemsInput = {
+  groupBy?: string[];
+  filters?: ListProblemsInput_Filter;
+}
+
+export type AggregateProblemsOutput = {
+  buckets?: AggregateProblemsOutput_Bucket[];
+}
+
+export type AggregateProblemsOutput_Bucket = {
+  dimensions?: string[];
+  problemCount?: number;
 }
 
 export type UpdateVisibilityInput = {
