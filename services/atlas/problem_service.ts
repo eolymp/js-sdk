@@ -146,6 +146,7 @@ export type DescribeProblemOutput = {
 }
 
 export type ListProblemsInput = {
+  after?: string;
   offset?: number;
   size?: number;
   search?: string;
@@ -172,6 +173,7 @@ export type ListProblemsInput_Filter = {
 export type ListProblemsOutput = {
   total?: number;
   items?: Problem[];
+  nextPageCursor?: string;
 }
 
 export type UpdateVisibilityInput = {
