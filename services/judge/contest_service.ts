@@ -218,6 +218,7 @@ export type DescribeContestOutput = {
 }
 
 export type ListContestsInput = {
+  after?: string;
   offset?: number;
   size?: number;
   search?: string;
@@ -250,6 +251,7 @@ export type ListContestsInput_Filter = {
 export type ListContestsOutput = {
   items?: Contest[];
   total?: number;
+  nextPageCursor?: string;
 }
 
 export type OpenContestInput = {
