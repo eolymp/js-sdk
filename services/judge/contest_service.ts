@@ -246,6 +246,7 @@ export type ListContestsInput_Filter = {
   region?: ExpressionEnum[];
   city?: ExpressionString[];
   memberId?: ExpressionID[];
+  difficultyRating?: ExpressionInt[];
 }
 
 export type ListContestsOutput = {

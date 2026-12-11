@@ -36,6 +36,8 @@ export type Contest = {
   problemCountHidden?: boolean;
   participantCount?: number;
   participantCountHidden?: boolean;
+  difficultyRating?: number;
+  difficultyRatingEstimated?: boolean;
   featuredUntil?: string;
   printerId?: string;
   enableReminderNotification?: boolean;
