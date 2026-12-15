@@ -2,6 +2,7 @@
 // See https://github.com/eolymp/contracts/tree/main/cmd/protoc-gen-js-esdk for more details.
 
 import { Content } from "../ecm/content"
+import { Node } from "../ecm/node"
 
 export type Fragment = {
   id?: string;
@@ -26,6 +27,7 @@ export type Fragment = {
   createdAt?: string;
   updatedAt?: string;
   labels?: string[];
+  intro?: Node;
 }
 
 export type Fragment_Link = {
