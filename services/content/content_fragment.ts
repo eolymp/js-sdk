@@ -19,6 +19,7 @@ export type Fragment = {
   visibility?: string;
   allowFeedback?: boolean;
   variant?: string;
+  navigation?: boolean;
   title?: string;
   content?: Content;
   link?: Fragment_Link;
@@ -44,6 +45,7 @@ export type Fragment_Patch = {
   visibility?: string;
   allowFeedback?: boolean;
   variant?: string;
+  navigation?: boolean;
   content?: Content;
   link?: Fragment_Link;
   labels?: string[];
