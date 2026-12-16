@@ -51,6 +51,7 @@ export type Post_Image = {
   width?: number;
   height?: number;
   class?: string[];
+  srcDark?: string;
 }
 
 export type Post_Preview = {
