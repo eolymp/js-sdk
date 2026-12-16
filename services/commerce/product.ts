@@ -56,6 +56,7 @@ export type Product_Variant = {
   values?: Record<string, string>;
   images?: string[];
   outOfStock?: boolean;
+  backorder?: boolean;
   maxQuantity?: number;
   availableQuantity?: number;
 }
