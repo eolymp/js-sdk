@@ -174,6 +174,7 @@ export type ListProblemsInput_Filter = {
   score?: ExpressionFloat[];
   isBookmarked?: ExpressionBool[];
   difficultyRating?: ExpressionInt[];
+  featuredOn?: ExpressionTimestamp[];
 }
 
 export type ListProblemsOutput = {
