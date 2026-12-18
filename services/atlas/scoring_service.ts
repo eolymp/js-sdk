@@ -2,6 +2,7 @@
 // See https://github.com/eolymp/contracts/tree/main/cmd/protoc-gen-js-esdk for more details.
 
 import { Score } from "./scoring_score"
+import { Streak } from "./scoring_streak"
 
 interface _Client {
   call<R, E, O>(verb: string, url: string, args: R, opts?: any): Promise<E>;
@@ -41,6 +42,12 @@ export type ScoreChangedEvent = {
   memberId?: string;
   before?: Score;
   after?: Score;
+}
+
+export type StreakChangedEvent = {
+  memberId?: string;
+  before?: Streak;
+  after?: Streak;
 }
 
 export type DescribeScoreInput = {
