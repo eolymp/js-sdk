@@ -3,6 +3,7 @@
 
 import { Runtime } from "../runtime/runtime"
 import { ExpressionBool, ExpressionEnum, ExpressionFloat, ExpressionID, ExpressionInt, ExpressionString, ExpressionTimestamp } from "../wellknown/expression"
+import { FeaturedDay } from "./featured_day"
 import { Problem, Problem_Patch, Problem_Rating } from "./problem"
 import { Statement } from "./statement"
 import { Version } from "./version"
@@ -55,6 +56,15 @@ export class ProblemService {
 
   ListProblems(input: ListProblemsInput, opts?: any): Promise<ListProblemsOutput> {
     const path = "/problems";
+
+    return this.cli.call("GET", this.url+path, input, opts);
+  }
+
+  DescribeFeaturedDay(input: DescribeFeaturedDayInput, opts?: any): Promise<DescribeFeaturedDayOutput> {
+    const path = "/featured-days/"+encodeURIComponent(input.day||'');
+
+    // Cleanup URL parameters to avoid any ambiguity
+    delete(input.day);
 
     return this.cli.call("GET", this.url+path, input, opts);
   }
@@ -149,6 +159,14 @@ export type DescribeProblemInput = {
 
 export type DescribeProblemOutput = {
   problem?: Problem;
+}
+
+export type DescribeFeaturedDayInput = {
+  day?: string;
+}
+
+export type DescribeFeaturedDayOutput = {
+  day?: FeaturedDay;
 }
 
 export type ListProblemsInput = {
