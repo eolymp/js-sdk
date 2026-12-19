@@ -27,6 +27,7 @@ export type Problem = {
   submissionsCount?: number;
   submissionsAccepted?: number;
   rating?: Problem_Rating;
+  bookmark?: boolean;
   difficulty?: number;
   difficultyRating?: number;
   difficultyRatingEstimated?: boolean;
