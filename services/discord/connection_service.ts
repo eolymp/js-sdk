@@ -2,7 +2,7 @@
 // See https://github.com/eolymp/contracts/tree/main/cmd/protoc-gen-js-esdk for more details.
 
 import { Content } from "../ecm/content"
-import { Channel, Connection, Connection_Patch } from "./connection"
+import { Channel, Connection } from "./connection"
 
 interface _Client {
   call<R, E, O>(verb: string, url: string, args: R, opts?: any): Promise<E>;
@@ -23,10 +23,16 @@ export class ConnectionService {
     return this.cli.call("GET", this.url+path, input, opts);
   }
 
-  UpdateConnection(input: UpdateConnectionInput, opts?: any): Promise<UpdateConnectionOutput> {
+  AuthorizeConnection(input: AuthorizeConnectionInput, opts?: any): Promise<AuthorizeConnectionOutput> {
+    const path = "/discord/connection/authorize";
+
+    return this.cli.call("POST", this.url+path, input, opts);
+  }
+
+  CreateConnection(input: CreateConnectionInput, opts?: any): Promise<CreateConnectionOutput> {
     const path = "/discord/connection";
 
-    return this.cli.call("PUT", this.url+path, input, opts);
+    return this.cli.call("POST", this.url+path, input, opts);
   }
 
   DeleteConnection(input: DeleteConnectionInput, opts?: any): Promise<DeleteConnectionOutput> {
@@ -48,11 +54,18 @@ export type DescribeConnectionOutput = {
   connection?: Connection;
 }
 
-export type UpdateConnectionInput = {
-  connection?: Connection_Patch;
+export type AuthorizeConnectionInput = Record<string, unknown>;
+
+export type AuthorizeConnectionOutput = {
+  url?: string;
 }
 
-export type UpdateConnectionOutput = Record<string, unknown>;
+export type CreateConnectionInput = {
+  code?: string;
+  state?: string;
+}
+
+export type CreateConnectionOutput = Record<string, unknown>;
 
 export type DeleteConnectionInput = Record<string, unknown>;
 

@@ -3,16 +3,9 @@
 
 
 export type Connection = {
-  tokenSet?: boolean;
   guildId?: string;
   guildName?: string;
-  botUsername?: string;
   connectedAt?: string;
-}
-
-export type Connection_Patch = {
-  botToken?: string;
-  guildId?: string;
 }
 
 export type Channel = {
