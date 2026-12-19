@@ -25,6 +25,7 @@ export type Post_Publication = {
   error?: string;
   url?: string;
   syncedAt?: string;
+  kind?: string;
 }
 
 export type Post_Patch = {
@@ -32,8 +33,6 @@ export type Post_Patch = {
   content?: Content;
   channelIds?: string[];
   unsetChannelIds?: boolean;
-  scheduledAt?: string;
-  unsetScheduledAt?: boolean;
   reference?: string;
 }
 

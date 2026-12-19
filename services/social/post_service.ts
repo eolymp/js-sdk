@@ -129,6 +129,7 @@ export type ListPostsOutput = {
 
 export type PublishPostInput = {
   postId?: string;
+  scheduledAt?: string;
 }
 
 export type PublishPostOutput = Record<string, unknown>;
