@@ -6,6 +6,7 @@ export type Channel = {
   id?: string;
   name?: string;
   discord?: Channel_Discord;
+  telegram?: Channel_Telegram;
   createdAt?: string;
 }
 
@@ -14,8 +15,14 @@ export type Channel_Discord = {
   channelName?: string;
 }
 
+export type Channel_Telegram = {
+  chatId?: string;
+  chatTitle?: string;
+}
+
 export type Channel_Patch = {
   name?: string;
   discord?: Channel_Discord;
+  telegram?: Channel_Telegram;
 }
 
