@@ -47,5 +47,6 @@ export type Quota = {
   unofficialParticipants?: boolean;
   proctoring?: boolean;
   contestChecklist?: boolean;
+  participantsPerBattle?: number;
 }
 
