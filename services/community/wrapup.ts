@@ -5,6 +5,7 @@
 export type Wrapup = {
   memberId?: string;
   year?: number;
+  timezone?: string;
   submissions?: number;
   solved?: number;
   dailySolved?: number[];
