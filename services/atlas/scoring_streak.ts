@@ -7,5 +7,6 @@ export type Streak = {
   current?: number;
   best?: number;
   lastDay?: string;
+  skips?: number;
 }
 

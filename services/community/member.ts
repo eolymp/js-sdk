@@ -64,6 +64,7 @@ export type Member_Patch = {
 export type Member_Stats = {
   streak?: number;
   bestStreak?: number;
+  streakSkips?: number;
   problemsSolved?: number;
   submissionsAccepted?: number;
   submissionsTotal?: number;
