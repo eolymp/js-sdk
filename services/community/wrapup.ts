@@ -10,6 +10,7 @@ export type Wrapup = {
   solved?: number;
   dailySolved?: number[];
   hourlySubmissions?: number[];
+  standing?: Wrapup_Standing;
   firstProblem?: Wrapup_FirstProblem;
   hardWon?: Wrapup_HardWon;
   unsolved?: Wrapup_Unsolved;
@@ -39,9 +40,15 @@ export type Wrapup_Unsolved = {
   attemptedAt?: string;
 }
 
+export type Wrapup_Standing = {
+  metric?: string;
+  topPercent?: number;
+  value?: number;
+  topicId?: string;
+}
+
 export type Wrapup_Fact = {
   medals?: Wrapup_Fact_Medals;
-  topSolver?: Wrapup_Fact_TopSolver;
   hardProblem?: Wrapup_Fact_HardProblem;
   rareProblem?: Wrapup_Fact_RareProblem;
   comeback?: Wrapup_Fact_Comeback;
@@ -53,10 +60,6 @@ export type Wrapup_Fact_Medals = {
   contestId?: string;
   rank?: number;
   participants?: number;
-}
-
-export type Wrapup_Fact_TopSolver = {
-  percent?: number;
 }
 
 export type Wrapup_Fact_HardProblem = {
