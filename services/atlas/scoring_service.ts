@@ -27,6 +27,15 @@ export class ScoringService {
     return this.cli.call("GET", this.url+path, input, opts);
   }
 
+  DescribeStreak(input: DescribeStreakInput, opts?: any): Promise<DescribeStreakOutput> {
+    const path = "/members/"+encodeURIComponent(input.memberId||'')+"/streak";
+
+    // Cleanup URL parameters to avoid any ambiguity
+    delete(input.memberId);
+
+    return this.cli.call("GET", this.url+path, input, opts);
+  }
+
   DescribeProblemGrading(input: DescribeProblemGradingInput, opts?: any): Promise<DescribeProblemGradingOutput> {
     const path = "/problems/"+encodeURIComponent(input.problemId||'')+"/grading";
 
@@ -57,6 +66,14 @@ export type DescribeScoreInput = {
 
 export type DescribeScoreOutput = {
   score?: Score;
+}
+
+export type DescribeStreakInput = {
+  memberId?: string;
+}
+
+export type DescribeStreakOutput = {
+  streak?: Streak;
 }
 
 export type DescribeProblemGradingInput = {
